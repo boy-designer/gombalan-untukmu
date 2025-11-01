@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gombalan Special ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Sweet+Sans:wght@300;600&family=Poppins:ital,wght@0,300;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ff9a9e;
+    --bg2:#fad0c4;
+    --accent:#ff5e7e;
+    --glass: rgba(255,255,255,0.12);
+    --glass-2: rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    background: linear-gradient(120deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Container */
+  .wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    position:relative;
+    gap:30px;
+  }
+
+  /* translucent card */
+  .card {
+    width:100%;
+    max-width:1100px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    backdrop-filter: blur(8px) saturate(120%);
+    border-radius:18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    padding:26px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:22px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* left content */
+  .left {
+    padding:10px 6px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    letter-spacing:0.6px;
+  }
+  .logo .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 4px 12px rgba(255,94,126,0.28);
+  }
+
+  h1{
+    margin:0;
+    font-size:38px;
+    line-height:1.03;
+    letter-spacing:-0.5px;
+    font-weight:700;
+  }
+  p.lead{
+    margin:0;
+    opacity:0.95;
+  }
+
+  .typing {
+    font-family: 'Sweet Sans', cursive;
+    font-size:22px;
+    margin-top:6px;
+    min-height:30px;
+  }
+
+  /* CTA buttons */
+  .cta {
+    display:flex;
+    gap:12px;
+    margin-top:6px;
+  }
+  .btn {
+    border:0;
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    transform:translateY(0);
+    transition: all .18s cubic-bezier(.2,.9,.3,1);
+  }
+  .btn:active{ transform:translateY(2px) }
+  .btn-primary{
+    background: linear-gradient(90deg,#ff6b8a,#ff3f6a);
+    color:white;
+  }
+  .btn-ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.12);
+    color: #fff;
+  }
+
+  /* right panel */
+  .right{
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    align-items:center;
+  }
+  .heart-frame{
+    width:100%;
+    height:340px;
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .photo {
+    width:180px;height:180px;border-radius:50%;
+    background:linear-gradient(135deg,#fff3,#fff1);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    transform: scale(1);
+    transition: transform .6s cubic-bezier(.2,.9,.3,1);
+    position:relative;
+  }
+  .photo:hover{ transform: scale(1.05) }
+  .photo img{
+    width:170px;height:170px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.08);
+    display:block;
+  }
+  .small-txt{ font-size:13px; opacity:0.9 }
+
+  /* animated heart button */
+  .love-btn{
+    margin-top:10px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+
+  /* compliments list */
+  .gombal-list{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .gombal {
+    background:var(--glass-2);
+    padding:10px;
+    border-radius:10px;
+    font-size:13px;
+    text-align:center;
+    min-height:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* footer small */
+  .meta { font-size:12px; opacity:0.8; text-align:center; }
+
+  /* floating hearts canvas covers whole */
+  #hearts-canvas {
+    position: fixed;
+    left:0; top:0; width:100%; height:100%; pointer-events:none;
+    z-index:6;
+  }
+  /* confetti canvas on top */
+  #confetti-canvas{
+    position: fixed;
+    left:0; top:0; width:100%; height:100%; pointer-events:none;
+    z-index:7;
+  }
+
+  /* modal */
+  .modal {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background: rgba(0,0,0,0.45); z-index:20; opacity:0; pointer-events:none;
+    transition: all .18s ease;
+  }
+  .modal.show { opacity:1; pointer-events:auto }
+  .modal-card{
+    width:calc(100% - 40px); max-width:680px; border-radius:14px; padding:20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    color:#fff;
+    transform: translateY(12px);
+  }
+  .row { display:flex; gap:12px; align-items:center; }
+
+  /* heart pulse */
+  .pulse {
+    animation: pulse 1.4s infinite ease-in-out;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(1) }
+    50%{ transform:scale(1.06) }
+    100%{ transform:scale(1) }
+  }
+
+  /* responsive */
+  @media (max-width:980px){
+    .card{ grid-template-columns: 1fr; padding:16px; }
+    .right{order:-1}
+    .gombal-list{ grid-template-columns:repeat(2,1fr) }
+    h1{ font-size:30px }
+  }
+  @media (max-width:480px){
+    .gombal-list{ grid-template-columns:repeat(1,1fr) }
+    .photo{ width:140px;height:140px }
+    .heart-frame{ height:260px }
+    h1{ font-size:24px }
+  }
+
+  /* playful floating background shapes */
+  .shape{
+    position:absolute;
+    filter: blur(20px);
+    opacity:0.18;
+    z-index:0;
+    transform: translate3d(0,0,0);
+  }
+  .shape.s1{ width:420px;height:420px;border-radius:50%; left:-80px; top:-120px; background: #ffd8df; }
+  .shape.s2{ width:320px;height:320px;border-radius:20px; right:-90px; bottom:-120px; background: #ffe7d4; transform: rotate(18deg); }
+</style>
+</head>
+<body>
+
+<canvas id="hearts-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="wrap">
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+
+    <div class="left">
+      <div class="logo" aria-hidden="true">
+        <div class="dot"></div>
+        <div>GombalStation</div>
+      </div>
+
+      <h1 id="title">Kamu tahu ? <span style="display:inline-block" class="pulse">💓</span></h1>
+      <p class="lead">Buka ini kalau kamu lagi pengin bikin pasangan tersipu — banyak animasi, pesan manis, dan kejutan kecil.</p>
+
+      <div class="typing" id="typing"></div>
+
+      <div class="cta">
+        <button class="btn btn-primary" id="btn-compliment">Kirim Gombal</button>
+        <button class="btn btn-ghost" id="btn-note">Buat Catatan Cinta</button>
+        <button class="btn btn-ghost" id="btn-surprise">Kejar Surprise 💥</button>
+      </div>
+
+      <div style="margin-top:8px;">
+        <div class="small-txt">Klik "Kirim Gombal" berkali-kali buat pesan acak. Atau pakai tombol surprise biar rame.</div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="gombal-list" id="gombal-list">
+          <!-- compliments populated by JS -->
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <div class="meta">Made with ❤️ — Jangan lupa bilang "aku juga"</div>
+        <div style="opacity:0.9; font-size:13px">Mode: <strong>Playful</strong></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="heart-frame" aria-hidden="true">
+        <div class="photo" id="photo">
+          <!-- add your photo src in JS or edit here -->
+          <img id="pfp" src="img/kucing.jpg" alt="Foto pasangan (ganti)"/>
+        </div>
+      </div>
+
+      <div class="love-btn">
+        <button class="btn btn-primary" id="btn-heart"><span style="margin-right:8px">💘</span>Ada Cinta</button>
+        <button class="btn btn-ghost" id="btn-sound">🔊 Suara</button>
+      </div>
+
+      <div style="width:100%; text-align:center; margin-top:6px;">
+        <div class="small-txt">Tekan tombol cinta untuk efek dan confetti!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: tulis catatan -->
+<div class="modal" id="modal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h3 id="modal-title" style="margin:0">Tulis catatan cinta</h3>
+      <button class="btn btn-ghost" id="modal-close">✕</button>
+    </div>
+    <textarea id="note-text" placeholder="Tulis sesuatu yang manis..." style="width:100%; min-height:110px; padding:12px; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:#fff; resize:vertical;"></textarea>
+    <div style="display:flex; gap:10px; margin-top:10px; justify-content:flex-end;">
+      <button class="btn btn-ghost" id="save-note">Simpan & Tampilkan</button>
+      <button class="btn btn-primary" id="send-note">Kirim Sekarang</button>
+    </div>
+    <div style="margin-top:10px; font-size:13px; opacity:0.9;">Catatan akan diputar sebagai animasi spesial saat dikirim.</div>
+  </div>
+</div>
+
+<script>
+/* ========= Text typing effect ========= */
+const typingEl = document.getElementById('typing');
+const phrases = [
+  "Kalau hati itu barang, kamu pasti bagian limited edition-nya.",
+  "Kamu bukan Google, tapi kamu punya semua yang aku cari.",
+  "Kalau kamu bintang, aku rela jadi langitnya selamanya.",
+  "Matamu bikin aku lupa password hidupku.",
+  "Kamu tuh alasan kenapa aku senyum tiba-tiba."
+];
+let tIndex = 0, chIdx = 0, forward=true;
+function loopTyping(){
+  const s = phrases[tIndex];
+  if(forward){
+    chIdx++;
+    if(chIdx> s.length){ forward=false; setTimeout(loopTyping,1200); return; }
+  }else{
+    chIdx--;
+    if(chIdx===0){ forward=true; tIndex=(tIndex+1)%phrases.length; setTimeout(loopTyping,400); return; }
+  }
+  typingEl.textContent = s.slice(0,chIdx);
+  setTimeout(loopTyping, 40 + Math.random()*40);
+}
+loopTyping();
+
+/* ========= Compliments array ========= */
+const compliments = [
+  "Kamu bikin aku lupa makan, gara-gara mikirin kamu.",
+  "Kalau cemburu itu olah raga, aku pengen sehat terus buat kamu.",
+  "Senyum kamu itu kayak notifikasi: selalu bikin hari ku lebih baik.",
+  "Kamu mah bukan sekedar cantik, tapi estetika hidupku.",
+  "Kalau bahagia dijual, aku mau beliin kamu seluruh toko."
+];
+
+/* populate boxes */
+const listEl = document.getElementById('gombal-list');
+for(let i=0;i<6;i++){
+  const idx = Math.floor(Math.random()*compliments.length);
+  const div = document.createElement('div');
+  div.className='gombal';
+  div.textContent = compliments[idx];
+  listEl.appendChild(div);
+}
+
+/* ========= Heart particles (canvas) ========= */
+const heartsCanvas = document.getElementById('hearts-canvas');
+const hc = heartsCanvas;
+const hctx = hc.getContext('2d');
+function resizeCanvases(){
+  hc.width = window.innerWidth * devicePixelRatio;
+  hc.height = window.innerHeight * devicePixelRatio;
+  hc.style.width = window.innerWidth + 'px';
+  hc.style.height = window.innerHeight + 'px';
+}
+resizeCanvases();
+window.addEventListener('resize', resizeCanvases);
+
+class Heart {
+  constructor(x,y,dx,dy,size,ttl, hue){
+    this.x=x;this.y=y;this.dx=dx;this.dy=dy;this.size=size;this.ttl=ttl;this.age=0;this.hue=hue;
+  }
+  step(dt){
+    this.x += this.dx*dt;
+    this.y += this.dy*dt;
+    this.dy += 0.0002 * dt;
+    this.age += dt;
+  }
+  draw(ctx){
+    const alpha = Math.max(0,1 - this.age/this.ttl);
+    ctx.save();
+    ctx.translate(this.x * devicePixelRatio, this.y * devicePixelRatio);
+    ctx.scale(this.size * devicePixelRatio, this.size * devicePixelRatio);
+    ctx.globalAlpha = alpha;
+    drawHeartPath(ctx, this.hue);
+    ctx.restore();
+  }
+}
+function drawHeartPath(ctx, hue){
+  ctx.beginPath();
+  ctx.moveTo(0, -0.35);
+  ctx.bezierCurveTo(0.35,-0.9,1.2,-0.5,1.0,-0.05);
+  ctx.bezierCurveTo(0.9,0.3,0.2,0.75,0,1);
+  ctx.bezierCurveTo(-0.2,0.75,-0.9,0.3,-1.0,-0.05);
+  ctx.bezierCurveTo(-1.2,-0.5,-0.35,-0.9,0,-0.35);
+  ctx.closePath();
+  ctx.fillStyle = `hsl(${hue}, 85%, 62%)`;
+  ctx.fill();
+}
+let hearts = [];
+let lastTs = performance.now();
+function heartsLoop(ts){
+  const dt = Math.min(60, ts - lastTs);
+  lastTs = ts;
+  hctx.clearRect(0,0,hc.width,hc.height);
+  for(let i=hearts.length-1;i>=0;i--){
+    const h = hearts[i];
+    h.step(dt);
+    h.draw(hctx);
+    if(h.age > h.ttl) hearts.splice(i,1);
+  }
+  requestAnimationFrame(heartsLoop);
+}
+requestAnimationFrame(heartsLoop);
+
+/* spawn hearts on click */
+function spawnHearts(x,y,count=12){
+  for(let i=0;i<count;i++){
+    const angle = (Math.random()*Math.PI) - Math.PI/2;
+    const speed = 0.02 + Math.random()*0.18;
+    const dx = Math.cos(angle) * speed;
+    const dy = Math.sin(angle) * speed;
+    const size = 8 + Math.random()*14;
+    const ttl = 1200 + Math.random()*1600;
+    const hue = 330 + Math.random()*30;
+    hearts.push(new Heart(x,y,dx,dy,size,ttl,hue));
+  }
+}
+
+/* spawn following mouse occasionally */
+document.addEventListener('mousemove', (e)=>{
+  if(Math.random() < 0.04){
+    spawnHearts(e.clientX, e.clientY, 6);
+  }
+});
+
+/* ========= Confetti (simple particle burst) ========= */
+const confettiCanvas = document.getElementById('confetti-canvas');
+const cc = confettiCanvas;
+const cctx = cc.getContext('2d');
+function resizeConfetti(){
+  cc.width = window.innerWidth * devicePixelRatio;
+  cc.height = window.innerHeight * devicePixelRatio;
+  cc.style.width = window.innerWidth + 'px';
+  cc.style.height = window.innerHeight + 'px';
+}
+resizeConfetti();
+window.addEventListener('resize', resizeConfetti);
+
+class Confetti {
+  constructor(x,y, vx, vy, size, color){
+    this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.size=size;this.color=color;this.rot=Math.random()*360;this.ttl=3000;this.age=0;
+  }
+  step(dt){
+    this.age+=dt;
+    this.vy += 0.0006 * dt;
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+    this.rot += this.vx * dt * 0.02;
+  }
+  draw(ctx){
+    const alpha = Math.max(0,1 - this.age/this.ttl);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(this.x * devicePixelRatio, this.y * devicePixelRatio);
+    ctx.rotate(this.rot);
+    ctx.fillStyle = this.color;
+    ctx.fillRect(-this.size/2 * devicePixelRatio, -this.size/2 * devicePixelRatio, this.size * devicePixelRatio, this.size * devicePixelRatio);
+    ctx.restore();
+  }
+}
+let confs = [];
+let lastConfTs = performance.now();
+function confettiLoop(ts){
+  const dt = Math.min(60, ts - lastConfTs);
+  lastConfTs = ts;
+  cctx.clearRect(0,0,cc.width,cc.height);
+  for(let i=confs.length-1;i>=0;i--){
+    const p = confs[i];
+    p.step(dt);
+    p.draw(cctx);
+    if(p.age > p.ttl) confs.splice(i,1);
+  }
+  requestAnimationFrame(confettiLoop);
+}
+requestAnimationFrame(confettiLoop);
+
+function burstConfetti(x,y,count=40){
+  const colors = ["#ff6b8a","#ffd166","#ffe3a3","#9be7ff","#c6f6d5"];
+  for(let i=0;i<count;i++){
+    const ang = Math.random()*Math.PI*2;
+    const sp = 0.02 + Math.random()*0.4;
+    const vx = Math.cos(ang)*sp;
+    const vy = Math.sin(ang)*sp - 0.3;
+    const size = 6 + Math.random()*10;
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    confs.push(new Confetti(x,y,vx,vy,size,color));
+  }
+}
+
+/* ========= UI interactions ========= */
+const btnCompliment = document.getElementById('btn-compliment');
+const btnHeart = document.getElementById('btn-heart');
+const btnSurprise = document.getElementById('btn-surprise');
+const btnNote = document.getElementById('btn-note');
+const modal = document.getElementById('modal');
+const modalClose = document.getElementById('modal-close');
+const saveNote = document.getElementById('save-note');
+const sendNote = document.getElementById('send-note');
+
+btnCompliment.addEventListener('click', ()=>{
+  // random compliment appear in one box and small particle burst
+  const random = compliments[Math.floor(Math.random()*compliments.length)];
+  const boxes = document.querySelectorAll('.gombal');
+  const idx = Math.floor(Math.random()*boxes.length);
+  boxes[idx].textContent = random;
+  // visual: small heart burst near center right
+  spawnHearts(window.innerWidth*0.6, window.innerHeight*0.45, 18);
+  playPop();
+});
+
+btnHeart.addEventListener('click', ()=>{
+  // camera-like flash + confetti + many hearts
+  const cx = window.innerWidth/2;
+  const cy = window.innerHeight/2.2;
+  burstConfetti(cx,cy,60);
+  spawnHearts(cx,cy,60);
+  heartPulse();
+  playPop();
+});
+
+btnSurprise.addEventListener('click', ()=>{
+  // cascade of compliments
+  const boxes = document.querySelectorAll('.gombal');
+  boxes.forEach((b,i)=> {
+    setTimeout(()=> {
+      b.textContent = compliments[Math.floor(Math.random()*compliments.length)];
+      spawnHearts(window.innerWidth * (0.5 + Math.random()*0.2 - 0.1), window.innerHeight * (0.3 + Math.random()*0.4), 8);
+    }, i * 140);
+  });
+  // final big confetti
+  setTimeout(()=> burstConfetti(window.innerWidth/2, window.innerHeight/2, 140), 600);
+  playPop();
+});
+
+btnNote.addEventListener('click', ()=> {
+  modal.classList.add('show');
+});
+modalClose.addEventListener('click', ()=> {
+  modal.classList.remove('show');
+});
+saveNote.addEventListener('click', ()=> {
+  modal.classList.remove('show');
+  const text = document.getElementById('note-text').value || "Kamu istimewa buat aku.";
+  // show as animated bubble
+  showFloatingNote(text);
+});
+sendNote.addEventListener('click', ()=> {
+  modal.classList.remove('show');
+  const text = document.getElementById('note-text').value || "Kamu istimewa buat aku.";
+  // show and big confetti
+  showFloatingNote(text);
+  burstConfetti(window.innerWidth/2, window.innerHeight/2, 200);
+  playPop();
+});
+
+/* floating note animation */
+function showFloatingNote(text){
+  const el = document.createElement('div');
+  el.style.position='fixed';
+  el.style.left = (window.innerWidth/2 - 160) + 'px';
+  el.style.top = (window.innerHeight - 120) + 'px';
+  el.style.width = '320px';
+  el.style.padding = '12px 14px';
+  el.style.borderRadius = '12px';
+  el.style.background = 'linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03))';
+  el.style.color = '#fff';
+  el.style.boxShadow = '0 16px 50px rgba(0,0,0,0.35)';
+  el.style.fontSize = '15px';
+  el.style.zIndex = 40;
+  el.style.textAlign = 'center';
+  el.textContent = text;
+  document.body.appendChild(el);
+  // animate up and fade
+  el.animate([
+    { transform:'translateY(0) scale(1)', opacity:1 },
+    { transform:'translateY(-160px) scale(1.03)', opacity:0.02 }
+  ], { duration: 3500, easing: 'cubic-bezier(.2,.9,.3,1)'});
+  setTimeout(()=> el.remove(), 3600);
+}
+
+/* small pulse effect on photo */
+function heartPulse(){
+  const photo = document.getElementById('photo');
+  photo.classList.add('pulse');
+  setTimeout(()=> photo.classList.remove('pulse'), 1200);
+}
+
+/* quick "pop" sound using WebAudio (generated tone) */
+let audioCtx = null;
+function playPop(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 880 + Math.random()*220;
+    g.gain.value = 0.0001;
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.06, now+0.015);
+    o.start(now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+0.2);
+    o.stop(now+0.22);
+  }catch(e){
+    // ignore if audio blocked
+  }
+}
+
+/* toggle background audio (simple generated chord loop) */
+let loopOsc = null;
+document.getElementById('btn-sound').addEventListener('click', function(){
+  if(loopOsc){
+    loopOsc.stop(); loopOsc=null;
+    this.textContent='🔊 Suara';
+  }else{
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      playAmbientLoop();
+      this.textContent='🔕 Matiin';
+    }catch(e){}
+  }
+});
+function playAmbientLoop(){
+  const o1 = audioCtx.createOscillator();
+  const o2 = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o1.type='sine'; o2.type='sine';
+  o1.frequency.value=220; o2.frequency.value=330;
+  g.gain.value = 0.02;
+  o1.connect(g); o2.connect(g);
+  g.connect(audioCtx.destination);
+  o1.start(); o2.start();
+  loopOsc = {
+    stop: ()=> { try{ o1.stop(); o2.stop(); }catch(e){} loopOsc=null; }
+  };
+  // stop automatically after 9s to avoid annoyance
+  setTimeout(()=>{ if(loopOsc) { loopOsc.stop(); document.getElementById('btn-sound').textContent='🔊 Suara' } }, 9000);
+}
+
+/* make hearts spawn when clicking on pfp */
+document.getElementById('pfp').addEventListener('click', (e)=>{
+  const rect = e.target.getBoundingClientRect();
+  spawnHearts(rect.left + rect.width/2, rect.top + rect.height/2, 36);
+  burstConfetti(rect.left + rect.width/2, rect.top + rect.height/2, 48);
+  playPop();
+});
+
+/* small responsive tweak: if user long-press the title, change phrase */
+document.getElementById('title').addEventListener('dblclick', ()=>{
+  const el = document.getElementById('title');
+  el.innerHTML = 'Aku + Kamu = ❤️';
+  spawnHearts(window.innerWidth/2, window.innerHeight/2, 120);
+  burstConfetti(window.innerWidth/2, window.innerHeight/2, 260);
+});
+
+/* accessibility - keyboard trigger */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === ' '){
+    btnHeart.click();
+    e.preventDefault();
+  }
+});
+
+/* optional: allow user to replace profile photo by paste or file selection (drag-drop) */
+const pfp = document.getElementById('pfp');
+pfp.addEventListener('dragover', (ev)=> ev.preventDefault());
+pfp.addEventListener('drop', (ev)=>{
+  ev.preventDefault();
+  const f = ev.dataTransfer.files && ev.dataTransfer.files[0];
+  if(f && f.type.startsWith('image/')){
+    const r = new FileReader();
+    r.onload = ()=> pfp.src = r.result;
+    r.readAsDataURL(f);
+  }
+});
+
+/* small performance: limit heart array size */
+setInterval(()=> {
+  if(hearts.length > 800) hearts.splice(0, hearts.length-400);
+  if(confs.length > 800) confs.splice(0, confs.length-600);
+}, 900);
+
+/* ========= end of script ========= */
+</script>
+</body>
+</html>
